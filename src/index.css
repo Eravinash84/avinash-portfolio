@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5F4F0;
+    color: #111113;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Unified role flip board perspective */
+.role-flip-stage {
+  perspective: 900px;
+}
+
+/* Realistic arched door recess & wood panel texture */
+.door-alcove {
+  box-shadow:
+    inset 0 12px 24px rgba(0, 0, 0, 0.24),
+    inset 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+.door-leaf {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 20px,
+    rgba(0, 0, 0, 0.08) 20px,
+    rgba(0, 0, 0, 0.08) 22px
+  );
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.15),
+    inset -6px 0 14px rgba(0, 0, 0, 0.25),
+    0 14px 28px rgba(0, 0, 0, 0.18);
+}
+
+.brass-plaque {
+  background: linear-gradient(135deg, #E8CFA0 0%, #C7A462 48%, #DFC186 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(95, 65, 20, 0.45),
+    0 2px 5px rgba(0, 0, 0, 0.32);
+}
+
+.brass-hardware {
+  background: linear-gradient(180deg, #EED6A8 0%, #C19A53 60%, #9E7836 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    0 3px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* 3D flip utilities for My Visiting Card */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Clean ATS-friendly single-page PDF print styles for Resume Preview */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible !important;
+  }
+
+  #printable-resume {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    background: #ffffff !important;
+    color: #111113 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
