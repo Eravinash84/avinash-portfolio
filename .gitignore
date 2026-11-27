@@ -1,0 +1,19 @@
+# Dependencies
+node_modules
+
+# Production build output (generated automatically on Vercel/Netlify)
+dist
+dist-ssr
+
+# Logs & local environment files
+logs
+*.log
+.env
+.env.local
+.env.*.local
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
