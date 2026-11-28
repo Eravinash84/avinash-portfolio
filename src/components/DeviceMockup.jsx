@@ -8,7 +8,6 @@ import {
   Heart,
   Play,
   Terminal,
-  TrendingUp,
   Wallet,
 } from 'lucide-react'
 
@@ -34,7 +33,7 @@ function PcScreenContent({ data, accentColor }) {
               className="inline-block rounded-lg bg-[#111113] p-1 shadow"
             >
               <span className="block rounded-md bg-white px-2.5 py-1 text-[10px] font-bold text-[#111113]">
-                Software Engineer • Freelancer
+                Java Developer • Freelancer
               </span>
             </motion.div>
             <p className="text-[9px] text-inkMuted">
@@ -163,40 +162,40 @@ function PcScreenContent({ data, accentColor }) {
     )
   }
 
-  if (variant === 'api-dashboard') {
+  if (variant === 'java-cli' || variant === 'api-dashboard') {
     return (
-      <div className="h-full bg-[#141824] text-white p-4 sm:p-5 flex flex-col justify-between">
-        <div className="flex items-center justify-between text-[9px] font-mono text-sky-300">
+      <div className="h-full bg-[#141824] text-white p-4 sm:p-5 flex flex-col justify-between font-mono">
+        <div className="flex items-center justify-between text-[9px] text-sky-300">
           <span className="flex items-center gap-1.5">
-            <TrendingUp className="w-3 h-3" />
+            <Terminal className="w-3 h-3" />
             {data.metric}
           </span>
-          <span className="text-emerald-400">200 OK</span>
+          <span className="text-emerald-400">JVM READY</span>
         </div>
 
         <div className="space-y-1.5 my-2">
-          <p className="text-xs sm:text-sm font-bold">{data.heading}</p>
+          <p className="text-xs sm:text-sm font-bold font-sans">{data.heading}</p>
           {[
-            { method: 'GET', path: '/api/students', ms: '14ms' },
-            { method: 'POST', path: '/api/expenses', ms: '21ms' },
-            { method: 'GET', path: '/api/summary', ms: '9ms' },
-          ].map((ep, idx) => (
+            { num: '01', cmd: 'Add Student / Expense Entry', tag: 'ArrayList' },
+            { num: '02', cmd: 'Display Sorted Records', tag: 'OOPs' },
+            { num: '03', cmd: 'Validate Input Safely', tag: 'Try-Catch' },
+          ].map((row, idx) => (
             <motion.div
-              key={ep.path}
-              animate={{ opacity: [0.65, 1, 0.65] }}
-              transition={{ duration: 2.4, delay: idx * 0.5, repeat: Infinity }}
-              className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.06] font-mono text-[9px]"
+              key={row.num}
+              animate={{ opacity: [0.68, 1, 0.68] }}
+              transition={{ duration: 2.4, delay: idx * 0.45, repeat: Infinity }}
+              className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/[0.06] text-[9px]"
             >
               <span>
-                <span className="text-emerald-400 mr-2">{ep.method}</span>
-                {ep.path}
+                <span className="text-emerald-400 mr-2">{row.num}.</span>
+                {row.cmd}
               </span>
-              <span className="text-white/50">{ep.ms}</span>
+              <span className="text-white/55">{row.tag}</span>
             </motion.div>
           ))}
         </div>
 
-        <div className="grid grid-cols-3 gap-1.5">
+        <div className="grid grid-cols-3 gap-1.5 font-sans">
           {data.cards.map((c) => (
             <div
               key={c}

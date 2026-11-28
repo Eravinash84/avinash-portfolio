@@ -128,15 +128,33 @@ export default function DoorDetailPage({
                         • {project.caption}
                       </span>
 
-                      <a
-                        href={project.linkUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111113] text-white text-xs font-medium hover:bg-black/85 transition-colors"
-                      >
-                        <span>{project.linkLabel}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
+                      {project.linkUrl.startsWith('#') ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const target = document.getElementById(
+                              project.linkUrl.slice(1),
+                            )
+                            if (target) {
+                              target.scrollIntoView({ behavior: 'smooth' })
+                            }
+                          }}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111113] text-white text-xs font-medium hover:bg-black/85 transition-colors"
+                        >
+                          <span>{project.linkLabel}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </button>
+                      ) : (
+                        <a
+                          href={project.linkUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111113] text-white text-xs font-medium hover:bg-black/85 transition-colors"
+                        >
+                          <span>{project.linkLabel}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                     </div>
                   </div>
 

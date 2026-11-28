@@ -117,7 +117,7 @@ export default function VisitingCardModal({ isOpen, onClose, onOpenResume }) {
                         {profileData.name}
                       </h3>
                       <p className="text-sm text-white/70 mt-1">
-                        Java (Basic → Advance) &amp; Web Developer • AI Creator
+                        Core Java Learner • Web Developer • Freelancer
                       </p>
                     </div>
                     {profileData.portraitImage ? (
@@ -141,7 +141,7 @@ export default function VisitingCardModal({ isOpen, onClose, onOpenResume }) {
                       </span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
-                      {['Core Java', 'OOPs', 'React', 'Tailwind CSS', 'YouTube AI'].map(
+                      {['Core Java', 'OOPs', 'React', 'Tailwind CSS', 'Freelance Web'].map(
                         (tag) => (
                           <span
                             key={tag}

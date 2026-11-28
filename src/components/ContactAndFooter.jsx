@@ -47,21 +47,21 @@ export default function ContactAndFooter({
         {/* Top Availability Eyebrow */}
         <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-white/70 mb-6">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>OPEN FOR INTERNSHIPS &amp; TECH OPPORTUNITIES</span>
+          <span>OPEN FOR JAVA INTERNSHIPS &amp; FREELANCE PROJECTS</span>
         </div>
 
         {/* High-Contrast Statement Headline matching Reference Footer */}
-        <h2 className="text-4xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.03em] leading-[1.06] max-w-4xl">
-          Looking for a driven CSE learner?
+        <h2 className="text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-[-0.03em] leading-[1.06] max-w-4xl">
+          Hiring a Java trainee or need a website?
           <span className="block text-white/40 mt-1">
-            Let&apos;s build together.
+            Let&apos;s connect and build.
           </span>
         </h2>
 
         <p className="mt-6 max-w-xl text-sm sm:text-base text-white/65 leading-relaxed">
-          I&apos;m currently in my 2nd year (4th Semester) Diploma in CSE, actively
-          sharpening Core &amp; Advanced Java, modern web skills, and creating AI
-          tutorials. Reach out for internships, trainee roles, or collaborations.
+          I&apos;m a 2nd-year (4th Semester) CSE student strengthening Core Java &amp;
+          OOPs for software internships, and building clean, mobile-friendly
+          websites for freelance clients.
         </p>
 
         {/* Action Buttons Row */}
@@ -92,6 +92,15 @@ export default function ContactAndFooter({
               </>
             )}
           </button>
+
+          {profileData.phone && (
+            <a
+              href={`tel:+91${profileData.phone}`}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-sm font-medium text-white hover:bg-white/10 transition-colors"
+            >
+              <span>Call: +91 {profileData.phone}</span>
+            </a>
+          )}
 
           <button
             type="button"

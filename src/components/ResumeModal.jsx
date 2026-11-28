@@ -80,12 +80,12 @@ export default function ResumeModal({ isOpen, onClose }) {
                   {profileData.name}
                 </h2>
                 <p className="text-sm font-medium text-inkMuted mt-1">
-                  Diploma in CSE (2nd Year / 4th Semester) • Java &amp; Web Developer • AI Tech Creator
+                  Diploma in CSE (2nd Year / 4th Semester) • Java Learner • Web Developer &amp; Freelancer
                 </p>
                 <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-inkMuted font-mono">
                   <span>Uttar Pradesh, India</span>
                   <span>• {profileData.email}</span>
-                  {profileData.phone && <span>• {profileData.phone}</span>}
+                  {profileData.phone && <span>• +91 {profileData.phone}</span>}
                   <span>• GitHub: github.com/Eravinash84</span>
                   <span>• LinkedIn: /in/avinash-kumar-a6159637a</span>
                 </div>
@@ -97,7 +97,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   Career Summary
                 </h3>
                 <p className="text-xs sm:text-sm text-ink/85 leading-relaxed">
-                  {profileData.bioShort} Seeking software engineering internships and entry-level opportunities to apply strong Core Java, OOPs, and frontend skills in real-world engineering teams.
+                  {profileData.bioShort} Seeking Java developer internships and entry-level software trainee roles where I can contribute strong Core Java &amp; OOPs fundamentals, clean frontend skills, and disciplined learning.
                 </p>
               </div>
 
@@ -148,7 +148,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                     <span className="font-semibold text-ink">
                       Interactive 3D Portfolio (React, Tailwind CSS, Framer Motion):
                     </span>{' '}
-                    Built a responsive SPA with a mechanical split-flap role switcher, 3D hinged discipline doors, sticky stacked cards, and printable CV support.
+                    Built a responsive SPA with an animated role switcher, 3D hinged discipline doors, scroll-driven story timeline, and printable ATS CV support.
                   </li>
                   <li>
                     <span className="font-semibold text-ink">

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowDown, ArrowRight, CreditCard, FileText } from 'lucide-react'
 import { profileData } from '../data/portfolioData'
@@ -10,6 +10,20 @@ export default function HeroSection({
   onOpenVisitingCard,
   onOpenResume,
 }) {
+  const portraitRef = useRef(null)
+  const [isPortraitHovered, setIsPortraitHovered] = useState(false)
+
+  const handlePortraitPointerMove = (e) => {
+    const el = portraitRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+    el.style.setProperty('--mx', `${x}px`)
+    el.style.setProperty('--my', `${y}px`)
+    if (!isPortraitHovered) setIsPortraitHovered(true)
+  }
+
   return (
     <section
       id="home"
@@ -83,11 +97,34 @@ export default function HeroSection({
         >
           <div className="relative w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[510px]">
             {profileData.portraitImage ? (
-              <div className="relative flex justify-center items-end">
+              <div
+                ref={portraitRef}
+                onPointerEnter={handlePortraitPointerMove}
+                onPointerMove={handlePortraitPointerMove}
+                onPointerLeave={() => setIsPortraitHovered(false)}
+                className="relative flex justify-center items-end"
+                style={{ '--mx': '-240px', '--my': '-240px' }}
+              >
+                {/* Base B&W Portrait */}
                 <img
                   src={profileData.portraitImage}
                   alt={profileData.name}
-                  className="block w-full h-auto max-h-[540px] sm:max-h-[610px] object-contain object-bottom select-none"
+                  className="block w-full h-auto max-h-[540px] sm:max-h-[610px] object-contain object-bottom select-none grayscale contrast-[1.06]"
+                />
+                {/* Natural Color Spotlight Layer revealed around cursor */}
+                <img
+                  src={profileData.portraitImage}
+                  alt=""
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 w-full h-full object-contain object-bottom select-none transition-opacity duration-300 ease-out ${
+                    isPortraitHovered ? 'opacity-100' : 'opacity-0'
+                  }`}
+                  style={{
+                    maskImage:
+                      'radial-gradient(155px circle at var(--mx) var(--my), rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.82) 48%, rgba(0, 0, 0, 0) 100%)',
+                    WebkitMaskImage:
+                      'radial-gradient(155px circle at var(--mx) var(--my), rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.82) 48%, rgba(0, 0, 0, 0) 100%)',
+                  }}
                 />
               </div>
             ) : (
@@ -176,7 +213,7 @@ export default function HeroSection({
               onClick={onOpenVisitingCard}
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="absolute bottom-8 left-6 sm:bottom-12 sm:left-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C1C1F] text-[#F5F4F0] text-xs font-medium shadow-[0_12px_24px_rgba(0,0,0,0.28)] border border-white/15 hover:bg-black transition-colors"
+              className="z-20 absolute bottom-8 left-6 sm:bottom-12 sm:left-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C1C1F] text-[#F5F4F0] text-xs font-medium shadow-[0_12px_24px_rgba(0,0,0,0.28)] border border-white/15 hover:bg-black transition-colors"
             >
               <CreditCard className="w-3.5 h-3.5 text-[#D4B475]" />
               <span>My visiting card</span>

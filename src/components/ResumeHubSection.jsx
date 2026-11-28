@@ -1,6 +1,15 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Download, Eye, FileText, GraduationCap, Layers } from 'lucide-react'
+import {
+  Briefcase,
+  CheckCircle2,
+  Download,
+  Eye,
+  FileText,
+  Globe,
+  GraduationCap,
+  Layers,
+} from 'lucide-react'
 import { profileData } from '../data/portfolioData'
 
 export default function ResumeHubSection({ onOpenResume }) {
@@ -57,6 +66,51 @@ export default function ResumeHubSection({ onOpenResume }) {
           )}
         </div>
       </div>
+
+      {/* HR & Freelance Client Readiness Cards */}
+      {profileData.hiringTracks && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+          {profileData.hiringTracks.map((track, idx) => {
+            const Icon = idx === 0 ? Briefcase : Globe
+            return (
+              <motion.div
+                key={track.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className="rounded-3xl bg-white border border-black/[0.08] p-6 sm:p-8 shadow-[0_12px_32px_rgba(0,0,0,0.04)]"
+              >
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <span className="px-3 py-1 rounded-full bg-[#F5F4F0] border border-black/10 font-mono text-[10px] tracking-widest uppercase text-inkMuted">
+                    {track.badge}
+                  </span>
+                  <div className="w-9 h-9 rounded-xl bg-[#111113] text-white flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold text-ink">
+                  {track.title}
+                </h3>
+                <p className="mt-1.5 text-sm text-inkMuted leading-relaxed">
+                  {track.summary}
+                </p>
+                <ul className="mt-4 space-y-2.5">
+                  {track.points.map((pt) => (
+                    <li
+                      key={pt}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-ink/85 leading-relaxed"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            )
+          })}
+        </div>
+      )}
 
       {/* Education + Skills Split Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
