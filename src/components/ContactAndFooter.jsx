@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, ArrowUp, Check, Copy, FileText, Mail, Send } from 'lucide-react'
 import { profileData } from '../data/portfolioData'
+import { safeExternalUrl, sanitizeMailField } from '../utils/security'
 
 export default function ContactAndFooter({
   onSelectHome,
@@ -29,12 +30,13 @@ export default function ContactAndFooter({
 
   const handleMailtoSubmit = (e) => {
     e.preventDefault()
+    const cleanName = sanitizeMailField(formState.name, 80) || 'Recruiter'
+    const cleanCompany = sanitizeMailField(formState.company, 80)
+    const cleanBody = formState.message.replace(/\0/g, '').trim().slice(0, 1200)
     const subject = encodeURIComponent(
-      `Portfolio Inquiry from ${formState.name || 'Recruiter'}${
-        formState.company ? ` (${formState.company})` : ''
-      }`,
+      `Portfolio Inquiry from ${cleanName}${cleanCompany ? ` (${cleanCompany})` : ''}`,
     )
-    const body = encodeURIComponent(formState.message || '')
+    const body = encodeURIComponent(cleanBody)
     window.location.href = `mailto:${profileData.email}?subject=${subject}&body=${body}`
   }
 
@@ -47,21 +49,21 @@ export default function ContactAndFooter({
         {/* Top Availability Eyebrow */}
         <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-white/70 mb-6">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>OPEN FOR JAVA INTERNSHIPS &amp; FREELANCE PROJECTS</span>
+          <span>OPEN TO JAVA FRESHER, INTERNSHIP &amp; TRAINEE ROLES</span>
         </div>
 
         {/* High-Contrast Statement Headline matching Reference Footer */}
         <h2 className="text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-[-0.03em] leading-[1.06] max-w-4xl">
-          Hiring a Java trainee or need a website?
+          Looking for a motivated Java Fresher?
           <span className="block text-white/40 mt-1">
-            Let&apos;s connect and build.
+            Let&apos;s connect.
           </span>
         </h2>
 
         <p className="mt-6 max-w-xl text-sm sm:text-base text-white/65 leading-relaxed">
-          I&apos;m a 2nd-year (4th Semester) CSE student strengthening Core Java &amp;
-          OOPs for software internships, and building clean, mobile-friendly
-          websites for freelance clients.
+          I&apos;m a 2nd-year (4th Semester) CSE Diploma student focused on Core Java,
+          OOPs, C programming, MySQL, and learning Spring Boot. Open to Java
+          Development Internships, Software Developer Trainee, and Entry-Level roles.
         </p>
 
         {/* Action Buttons Row */}
@@ -71,8 +73,25 @@ export default function ContactAndFooter({
             onClick={() => setShowForm((prev) => !prev)}
             className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F5F4F0] text-[#111113] text-sm font-semibold hover:bg-white transition-colors"
           >
-            <span>{showForm ? 'Close Message Box' : 'Connect / Hire me'}</span>
+            <span>{showForm ? 'Close Contact Form' : 'Contact Me'}</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+          </button>
+
+          <a
+            href={profileData.resumePdfUrl || '/resume.pdf'}
+            download="Avinash_Kumar_Resume.pdf"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-sm font-medium text-white hover:bg-white/10 transition-colors"
+          >
+            <FileText className="w-4 h-4" />
+            <span>Download Resume</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/15 text-sm font-medium text-white/85 hover:bg-white/10 transition-colors"
+          >
+            <span>Preview CV</span>
           </button>
 
           <button
@@ -101,15 +120,6 @@ export default function ContactAndFooter({
               <span>Call: +91 {profileData.phone}</span>
             </a>
           )}
-
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/15 text-sm font-medium text-white/85 hover:bg-white/10 transition-colors"
-          >
-            <FileText className="w-4 h-4" />
-            <span>View / Print CV</span>
-          </button>
         </div>
 
         {/* Optional Quick Recruiter Message Box */}
@@ -134,6 +144,7 @@ export default function ContactAndFooter({
                   <input
                     type="text"
                     required
+                    maxLength={80}
                     placeholder="Your Name"
                     value={formState.name}
                     onChange={(e) =>
@@ -143,6 +154,7 @@ export default function ContactAndFooter({
                   />
                   <input
                     type="text"
+                    maxLength={80}
                     placeholder="Company / Organization (Optional)"
                     value={formState.company}
                     onChange={(e) =>
@@ -154,6 +166,7 @@ export default function ContactAndFooter({
                 <textarea
                   rows={3}
                   required
+                  maxLength={1200}
                   placeholder="Share role details, internship opportunity, or message..."
                   value={formState.message}
                   onChange={(e) =>
@@ -235,9 +248,9 @@ export default function ContactAndFooter({
             {Object.values(profileData.socials).map((social) => (
               <a
                 key={social.label}
-                href={social.url}
+                href={safeExternalUrl(social.url)}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="block text-white/75 hover:text-white transition-colors"
               >
                 {social.label} ({social.handle})

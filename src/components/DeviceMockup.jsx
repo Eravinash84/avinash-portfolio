@@ -33,7 +33,7 @@ function PcScreenContent({ data, accentColor }) {
               className="inline-block rounded-lg bg-[#111113] p-1 shadow"
             >
               <span className="block rounded-md bg-white px-2.5 py-1 text-[10px] font-bold text-[#111113]">
-                Java Developer • Freelancer
+                Aspiring Java Developer
               </span>
             </motion.div>
             <p className="text-[9px] text-inkMuted">

@@ -37,26 +37,24 @@ export default function ResumeModal({ isOpen, onClose }) {
             {/* Modal Action Bar */}
             <div className="no-print flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
               <span className="text-xs font-mono uppercase tracking-wider text-white/85">
-                ATS-Friendly Resume / CV Preview
+                ATS-Friendly 1-Page Fresher Resume
               </span>
               <div className="flex items-center gap-2">
-                {profileData.resumePdfUrl && (
-                  <a
-                    href={profileData.resumePdfUrl}
-                    download
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-medium hover:bg-white/25 transition-colors"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Download PDF</span>
-                  </a>
-                )}
+                <a
+                  href={profileData.resumePdfUrl || '/resume.pdf'}
+                  download="Avinash_Kumar_Resume.pdf"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#111113] text-xs font-semibold hover:bg-white/90 transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Resume (PDF)</span>
+                </a>
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white text-[#111113] text-xs font-semibold hover:bg-white/90 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-medium hover:bg-white/25 transition-colors"
                 >
                   <Printer className="w-3.5 h-3.5" />
-                  <span>Print / Save as PDF</span>
+                  <span>Print</span>
                 </button>
                 <button
                   type="button"
@@ -80,7 +78,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   {profileData.name}
                 </h2>
                 <p className="text-sm font-medium text-inkMuted mt-1">
-                  Diploma in CSE (2nd Year / 4th Semester) • Java Learner • Web Developer &amp; Freelancer
+                  {profileData.headline}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-inkMuted font-mono">
                   <span>Uttar Pradesh, India</span>
@@ -94,10 +92,10 @@ export default function ResumeModal({ isOpen, onClose }) {
               {/* Career Objective */}
               <div className="mt-5">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-ink border-b border-black/10 pb-1 mb-2">
-                  Career Summary
+                  Career Objective
                 </h3>
                 <p className="text-xs sm:text-sm text-ink/85 leading-relaxed">
-                  {profileData.bioShort} Seeking Java developer internships and entry-level software trainee roles where I can contribute strong Core Java &amp; OOPs fundamentals, clean frontend skills, and disciplined learning.
+                  Computer Science Diploma student passionate about Java programming and software development. Seeking a Java Developer Fresher, Software Developer Trainee, or Java Internship role to apply Core Java, OOPs, C programming, and SQL fundamentals while actively expanding skills in JDBC, MySQL, and Spring Boot.
                 </p>
               </div>
 
@@ -129,40 +127,46 @@ export default function ResumeModal({ isOpen, onClose }) {
                   Technical Skills
                 </h3>
                 <div className="space-y-1.5 text-xs sm:text-sm">
-                  {profileData.skills.map((cat) => (
-                    <p key={cat.group} className="text-ink/85">
-                      <span className="font-semibold text-ink">{cat.group}: </span>
+                  {profileData.skillsThreeTier.map((cat) => (
+                    <p key={cat.tier} className="text-ink/85">
+                      <span className="font-semibold text-ink">{cat.tier}: </span>
                       {cat.items.join(', ')}
                     </p>
                   ))}
                 </div>
               </div>
 
-              {/* Learning Builds & Creator Experience */}
+              {/* Projects & Practice */}
               <div className="mt-5">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-widest text-ink border-b border-black/10 pb-1 mb-2.5">
-                  Projects, Practice &amp; Content Creation
+                  Projects &amp; Coding Practice
                 </h3>
                 <ul className="space-y-2 text-xs sm:text-sm text-ink/85">
                   <li>
                     <span className="font-semibold text-ink">
-                      Interactive 3D Portfolio (React, Tailwind CSS, Framer Motion):
+                      Java OOPs &amp; Abstraction Practice Vault (Java, OOPs, Git, GitHub):
                     </span>{' '}
-                    Built a responsive SPA with an animated role switcher, 3D hinged discipline doors, scroll-driven story timeline, and printable ATS CV support.
+                    Practice programs implementing abstract classes, interfaces, encapsulation, inheritance, and polymorphism. (github.com/Eravinash84)
                   </li>
                   <li>
                     <span className="font-semibold text-ink">
-                      Java OOPs &amp; Abstraction Practice Vault (GitHub @Eravinash84):
+                      Student &amp; Expense Console Manager — Practice Build (Core Java, OOPs, ArrayList, Exception Handling):
                     </span>{' '}
-                    Hands-on Java codebase practicing OOPs, abstraction, collections, and logic building from basic to advance.
+                    Menu-driven Java console application using encapsulated classes and exception-safe input handling. (github.com/Eravinash84)
                   </li>
                   <li>
                     <span className="font-semibold text-ink">
-                      YouTube AI &amp; Tech Tutorials Creator:
+                      Aspiring Java Developer Portfolio (React.js, JavaScript, Tailwind CSS, Vite):
                     </span>{' '}
-                    Creating structured AI tool tutorials and tech explainers on YouTube and Instagram (@pvt.avinash__x), strengthening technical communication.
+                    Responsive live developer portfolio hosted on Vercel showcasing skills, projects, education, and ATS CV. (avinash-kumar.vercel.app)
                   </li>
                 </ul>
+                <p className="mt-2.5 text-xs text-inkMuted">
+                  <span className="font-semibold text-ink">
+                    Upcoming Backend Roadmap (Planned — Not Yet Built):
+                  </span>{' '}
+                  Student Management System (Java, JDBC, MySQL), Banking Management System (Java, JDBC, MySQL), Employee Management REST API (Spring Boot, Spring Data JPA, MySQL).
+                </p>
               </div>
             </div>
           </motion.div>

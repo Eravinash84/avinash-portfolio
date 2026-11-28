@@ -14,6 +14,7 @@ import {
   Youtube,
 } from 'lucide-react'
 import { profileData } from '../data/portfolioData'
+import { safeExternalUrl } from '../utils/security'
 
 export default function VisitingCardModal({ isOpen, onClose, onOpenResume }) {
   const [flipped, setFlipped] = useState(false)
@@ -117,7 +118,7 @@ export default function VisitingCardModal({ isOpen, onClose, onOpenResume }) {
                         {profileData.name}
                       </h3>
                       <p className="text-sm text-white/70 mt-1">
-                        Core Java Learner • Web Developer • Freelancer
+                        {profileData.professionalTitle} • CSE Diploma Student
                       </p>
                     </div>
                     {profileData.portraitImage ? (
@@ -141,7 +142,7 @@ export default function VisitingCardModal({ isOpen, onClose, onOpenResume }) {
                       </span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
-                      {['Core Java', 'OOPs', 'React', 'Tailwind CSS', 'Freelance Web'].map(
+                      {['Core Java', 'OOPs', 'MySQL', 'JDBC', 'Spring Boot'].map(
                         (tag) => (
                           <span
                             key={tag}
@@ -186,9 +187,9 @@ export default function VisitingCardModal({ isOpen, onClose, onOpenResume }) {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <a
-                        href={profileData.socials.github.url}
+                        href={safeExternalUrl(profileData.socials.github.url)}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="flex items-center justify-between p-2.5 rounded-xl bg-[#F5F4F0] hover:bg-[#ECEAE3] transition-colors text-xs"
                       >
                         <span className="flex items-center gap-2 font-medium">
@@ -199,9 +200,9 @@ export default function VisitingCardModal({ isOpen, onClose, onOpenResume }) {
                       </a>
 
                       <a
-                        href={profileData.socials.linkedin.url}
+                        href={safeExternalUrl(profileData.socials.linkedin.url)}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="flex items-center justify-between p-2.5 rounded-xl bg-[#F5F4F0] hover:bg-[#ECEAE3] transition-colors text-xs"
                       >
                         <span className="flex items-center gap-2 font-medium">
@@ -212,9 +213,9 @@ export default function VisitingCardModal({ isOpen, onClose, onOpenResume }) {
                       </a>
 
                       <a
-                        href={profileData.socials.youtube.url}
+                        href={safeExternalUrl(profileData.socials.youtube.url)}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="flex items-center justify-between p-2.5 rounded-xl bg-[#F5F4F0] hover:bg-[#ECEAE3] transition-colors text-xs"
                       >
                         <span className="flex items-center gap-2 font-medium">
@@ -225,9 +226,9 @@ export default function VisitingCardModal({ isOpen, onClose, onOpenResume }) {
                       </a>
 
                       <a
-                        href={profileData.socials.instagram.url}
+                        href={safeExternalUrl(profileData.socials.instagram.url)}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="flex items-center justify-between p-2.5 rounded-xl bg-[#F5F4F0] hover:bg-[#ECEAE3] transition-colors text-xs"
                       >
                         <span className="flex items-center gap-2 font-medium">

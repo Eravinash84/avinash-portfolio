@@ -1,7 +1,16 @@
 import React, { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, ArrowRight, CreditCard, FileText } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowRight,
+  CreditCard,
+  Download,
+  FileText,
+  Github,
+  Linkedin,
+} from 'lucide-react'
 import { profileData } from '../data/portfolioData'
+import { safeExternalUrl } from '../utils/security'
 import SplitFlapDisplay from './SplitFlapDisplay'
 
 export default function HeroSection({
@@ -42,19 +51,23 @@ export default function HeroSection({
             <span>{profileData.availability}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl xl:text-[68px] font-bold tracking-[-0.03em] leading-[1.06] text-ink">
-            Hi, I&apos;m {profileData.firstName}.
+          <h1 className="text-4xl sm:text-6xl xl:text-[66px] font-bold tracking-[-0.03em] leading-[1.06] text-ink">
+            Hi, I&apos;m {profileData.name}.
           </h1>
-          <p className="text-3xl sm:text-5xl xl:text-[58px] font-semibold tracking-[-0.025em] leading-[1.1] text-ink/90 mt-1 mb-5 sm:mb-7">
-            I am a
+          <p className="text-2xl sm:text-4xl xl:text-[46px] font-semibold tracking-[-0.025em] leading-[1.15] text-ink/90 mt-1 mb-4 sm:mb-6">
+            Aspiring
           </p>
 
-          {/* Signature Airport-Board Split-Flap Role Display */}
+          {/* Signature Role Flip Display */}
           <div className="w-full">
             <SplitFlapDisplay roles={profileData.splitFlapRoles} />
           </div>
 
-          <p className="mt-6 max-w-xl text-sm sm:text-base text-inkMuted leading-relaxed">
+          <p className="mt-5 font-mono text-xs sm:text-[13px] font-medium text-ink bg-white/80 border border-black/10 px-3.5 py-2 rounded-xl">
+            {profileData.headline}
+          </p>
+
+          <p className="mt-4 max-w-xl text-sm sm:text-base text-inkMuted leading-relaxed">
             {profileData.bioShort}
           </p>
 
@@ -62,28 +75,58 @@ export default function HeroSection({
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={onNavigateContact}
+              onClick={onExploreDoors}
               className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111113] text-[#F5F4F0] text-sm font-medium hover:bg-black/85 transition-all shadow-sm"
             >
-              <span>Hire / Connect</span>
+              <span>View Projects</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
             </button>
 
-            <button
-              type="button"
-              onClick={onExploreDoors}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-black/15 bg-white/70 text-ink text-sm font-medium hover:bg-white transition-colors"
+            <a
+              href={profileData.resumePdfUrl || '/resume.pdf'}
+              download="Avinash_Kumar_Resume.pdf"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-black/15 bg-white text-ink text-sm font-medium hover:bg-black/5 transition-colors"
             >
-              <span>See my work</span>
-            </button>
+              <Download className="w-4 h-4" />
+              <span>Download Resume</span>
+            </a>
 
             <button
               type="button"
-              onClick={onOpenResume}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-black/10 text-inkMuted hover:text-ink hover:bg-black/5 text-sm font-medium transition-colors"
+              onClick={onNavigateContact}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-black/15 bg-white/70 text-ink text-sm font-medium hover:bg-white transition-colors"
             >
-              <FileText className="w-4 h-4" />
-              <span>View CV</span>
+              <span>Contact Me</span>
+            </button>
+          </div>
+
+          {/* Direct Recruiter Quick Links: GitHub, LinkedIn, Preview CV */}
+          <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs">
+            <a
+              href={safeExternalUrl(profileData.socials.github.url)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-black/10 text-ink hover:bg-white transition-colors font-medium"
+            >
+              <Github className="w-3.5 h-3.5" />
+              <span>GitHub ({profileData.socials.github.handle})</span>
+            </a>
+            <a
+              href={safeExternalUrl(profileData.socials.linkedin.url)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 border border-black/10 text-ink hover:bg-white transition-colors font-medium"
+            >
+              <Linkedin className="w-3.5 h-3.5 text-blue-700" />
+              <span>LinkedIn</span>
+            </a>
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-inkMuted hover:text-ink hover:bg-black/5 transition-colors font-medium"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              <span>Preview CV</span>
             </button>
           </div>
         </motion.div>

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Github, Instagram, Linkedin, Youtube } from 'lucide-react'
 import { profileData } from '../data/portfolioData'
+import { safeExternalUrl } from '../utils/security'
 
 const socialCards = [
   { key: 'youtube', icon: Youtube, badgeBg: 'bg-red-500/10 text-red-600' },
@@ -189,14 +190,16 @@ export default function StoryAndCreatorSection() {
             className="lg:col-span-5"
           >
             <span className="font-mono text-xs uppercase tracking-widest text-inkMuted">
-              Snapshot &amp; Focus
+              About Me &amp; Career Focus
             </span>
             <h3 className="mt-2 text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-ink">
-              Building Skills &amp; Sharing in Public
+              Java Journey &amp; Learning in Public
             </h3>
-            <p className="mt-3 text-sm sm:text-base text-ink/75 leading-relaxed">
-              {profileData.storyParagraphs[2]}
-            </p>
+            <div className="mt-3 space-y-3 text-sm sm:text-base text-ink/75 leading-relaxed">
+              {profileData.storyParagraphs.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </div>
 
             <div className="mt-6 grid grid-cols-1 gap-3">
               {profileData.storyHighlights.map((item) => (
@@ -231,9 +234,9 @@ export default function StoryAndCreatorSection() {
                 return (
                   <a
                     key={key}
-                    href={item.url}
+                    href={safeExternalUrl(item.url)}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="group rounded-3xl bg-white border border-black/[0.08] p-6 shadow-[0_10px_28px_rgba(0,0,0,0.04)] hover:shadow-[0_18px_38px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all flex flex-col justify-between min-h-[168px]"
                   >
                     <div className="flex items-start justify-between gap-3">
