@@ -74,16 +74,10 @@ export default function DoorDetailPage({
           return (
             <div
               key={project.id}
-              className="sticky"
+              className="lg:sticky"
               style={{ top: `${88 + idx * 18}px`, zIndex: 10 + idx }}
             >
-              <motion.article
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-[28px] bg-[#FFFFFF] border border-black/[0.08] shadow-[0_22px_50px_rgba(0,0,0,0.06)] p-6 sm:p-10 lg:p-12"
-              >
+              <article className="rounded-[28px] bg-[#FFFFFF] border border-black/[0.08] shadow-[0_22px_50px_rgba(0,0,0,0.06)] p-6 sm:p-10 lg:p-12">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   {/* Text Column */}
                   <div
@@ -161,7 +155,7 @@ export default function DoorDetailPage({
                     </div>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             </div>
           )
         })}

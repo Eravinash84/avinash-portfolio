@@ -120,9 +120,17 @@ export default function VisitingCardModal({ isOpen, onClose, onOpenResume }) {
                         Java (Basic → Advance) &amp; Web Developer • AI Creator
                       </p>
                     </div>
-                    <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center font-mono font-bold text-lg text-[#D4B475] shrink-0">
-                      {profileData.initials}
-                    </div>
+                    {profileData.portraitImage ? (
+                      <img
+                        src={profileData.portraitImage}
+                        alt={profileData.name}
+                        className="w-14 h-14 rounded-2xl object-cover object-top border border-white/20 shrink-0"
+                      />
+                    ) : (
+                      <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center font-mono font-bold text-lg text-[#D4B475] shrink-0">
+                        {profileData.initials}
+                      </div>
+                    )}
                   </div>
 
                   <div className="space-y-3 relative">

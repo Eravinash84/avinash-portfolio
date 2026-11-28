@@ -13,15 +13,15 @@ export default function HeroSection({
   return (
     <section
       id="home"
-      className="relative max-w-[1360px] mx-auto px-4 sm:px-8 pt-6 sm:pt-12 pb-6"
+      className="relative max-w-[1360px] mx-auto px-4 sm:px-8 pt-6 sm:pt-10 pb-6"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center min-h-[calc(100vh-148px)]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end min-h-[calc(100vh-148px)]">
         {/* Left Column: Intro + Split-Flap + CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-7 flex flex-col items-start"
+          className="lg:col-span-6 xl:col-span-7 flex flex-col items-start self-center pb-4 lg:pb-12"
         >
           <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-inkMuted mb-5">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -74,22 +74,21 @@ export default function HeroSection({
           </div>
         </motion.div>
 
-        {/* Right Column: Monochrome Studio Portrait / Editorial Frame + Visiting Card */}
+        {/* Right Column: Transparent Cutout Portrait + Visiting Card (flush to Hero bottom strip) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5 flex justify-center lg:justify-end"
+          className="lg:col-span-6 xl:col-span-5 flex justify-center lg:justify-end self-end"
         >
-          <div className="relative w-full max-w-[380px] sm:max-w-[420px]">
+          <div className="relative w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[510px]">
             {profileData.portraitImage ? (
-              <div className="relative rounded-3xl overflow-hidden bg-[#E9E7E0] aspect-[4/4.6] shadow-[0_24px_50px_rgba(0,0,0,0.08)]">
+              <div className="relative flex justify-center items-end">
                 <img
                   src={profileData.portraitImage}
                   alt={profileData.name}
-                  className="w-full h-full object-cover grayscale contrast-115"
+                  className="block w-full h-auto max-h-[540px] sm:max-h-[610px] object-contain object-bottom select-none"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F5F4F0] via-[#F5F4F0]/50 to-transparent pointer-events-none" />
               </div>
             ) : (
               /* Editorial Monochrome Studio Portrait Frame (ready for real photo swap) */
@@ -177,7 +176,7 @@ export default function HeroSection({
               onClick={onOpenVisitingCard}
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="absolute bottom-7 left-5 sm:left-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C1C1F] text-[#F5F4F0] text-xs font-medium shadow-[0_12px_24px_rgba(0,0,0,0.28)] border border-white/15 hover:bg-black transition-colors"
+              className="absolute bottom-8 left-6 sm:bottom-12 sm:left-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1C1C1F] text-[#F5F4F0] text-xs font-medium shadow-[0_12px_24px_rgba(0,0,0,0.28)] border border-white/15 hover:bg-black transition-colors"
             >
               <CreditCard className="w-3.5 h-3.5 text-[#D4B475]" />
               <span>My visiting card</span>
@@ -186,8 +185,8 @@ export default function HeroSection({
         </motion.div>
       </div>
 
-      {/* Bottom 3-Column Strip inside Hero */}
-      <div className="mt-8 pt-4 border-t border-black/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] font-mono tracking-wider text-inkMuted">
+      {/* Bottom 3-Column Strip inside Hero (portrait sits flush on top of this divider) */}
+      <div className="pt-4 border-t border-black/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] font-mono tracking-wider text-inkMuted">
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
           <span>{profileData.heroStatus}</span>

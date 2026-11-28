@@ -80,7 +80,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   {profileData.name}
                 </h2>
                 <p className="text-sm font-medium text-inkMuted mt-1">
-                  Diploma in CSE (2nd Year / 3rd Semester) • Java &amp; Web Developer • AI Tech Creator
+                  Diploma in CSE (2nd Year / 4th Semester) • Java &amp; Web Developer • AI Tech Creator
                 </p>
                 <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-inkMuted font-mono">
                   <span>Uttar Pradesh, India</span>

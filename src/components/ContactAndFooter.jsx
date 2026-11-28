@@ -59,7 +59,7 @@ export default function ContactAndFooter({
         </h2>
 
         <p className="mt-6 max-w-xl text-sm sm:text-base text-white/65 leading-relaxed">
-          I&apos;m currently in my 2nd year (3rd Semester) Diploma in CSE, actively
+          I&apos;m currently in my 2nd year (4th Semester) Diploma in CSE, actively
           sharpening Core &amp; Advanced Java, modern web skills, and creating AI
           tutorials. Reach out for internships, trainee roles, or collaborations.
         </p>
